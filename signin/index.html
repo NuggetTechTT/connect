@@ -11,16 +11,15 @@
   h1 { margin: 0; font-size: clamp(1.2rem, 4.7vw, 2rem); font-weight: 400; }
   h2 { margin: 1rem 0; font-size: 1rem; font-weight: 400; }
   button { font: inherit; cursor: pointer; }
-  .account { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 48px; padding: .5rem .875rem; border: 1px solid #398cff; border-radius: .75rem; background: #0d0d0d; color: #f5f7fc; text-align: left; }
-  .account span { display: grid; place-items: center; border: 1px solid currentColor; border-radius: 50%; width: 1.5rem; height: 1.5rem; }
   button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
-  #demo-form { text-align: left; }
-  .demo-entry { display: flex; align-items: center; gap: .5rem; min-height: 48px; padding-inline: .75rem .25rem; border: 1px solid #398cff; border-radius: .75rem; background: #0d0d0d; }
-  .demo-entry input { min-width: 0; flex: 1; padding: .5rem 0; border: 0; background: transparent; color: inherit; font: inherit; }
-  .demo-entry button { width: 44px; min-height: 44px; border: 0; background: transparent; color: #69adff; }
-  .demo-password-step { animation: demo-reveal 180ms ease-out; }
-  @keyframes demo-reveal { from { opacity: .5; transform: translateY(.25rem); } }
-  @media (prefers-reduced-motion: reduce) { .demo-password-step { animation: none; } }
+  [hidden] { display: none !important; }
+  #signin-form { text-align: left; }
+  .signin-entry { display: flex; align-items: center; gap: .5rem; min-height: 48px; padding-inline: .75rem .25rem; border: 1px solid #398cff; border-radius: .75rem; background: #0d0d0d; }
+  .signin-entry input { min-width: 0; flex: 1; padding: .5rem 0; border: 0; background: transparent; color: inherit; font: inherit; }
+  .signin-entry button { width: 44px; min-height: 44px; border: 0; background: transparent; color: #69adff; }
+  .password-step { animation: password-reveal 180ms ease-out; }
+  @keyframes password-reveal { from { opacity: .5; transform: translateY(.25rem); } }
+  @media (prefers-reduced-motion: reduce) { .password-step { animation: none; } }
   #status { color: #b9c2d0; font-size: .875rem; line-height: 1.5; }
   footer { padding: 1.25rem 1rem; background: #1c1c1e; color: #c4c4c8; text-align: center; font-size: .875rem; }
 </style>
@@ -28,14 +27,18 @@
 </head>
 <body>
 <main>
-  <img class="signin-logo" src="logo.png" alt="" width="72" height="72" style="display: block; margin: 0 auto 1.25rem; border-radius: .75rem;">
-  <h1>Sign in with AppleConnect</h1>
-  <h2>AppleConnectApp</h2>
-  <button type="button" class="account" data-destination="account">
-    Continue with your account <span aria-hidden="true">→</span>
-  </button>
+  <h1>Sign in to Workspace</h1>
+  <h2>Use your Workspace email and password</h2>
+  <form id="signin-form" hidden>
+    <div class="signin-entry">
+      <input id="account" type="email" autocomplete="username" aria-label="Email address" placeholder="Email address" required>
+      <input id="password" type="password" autocomplete="current-password" aria-label="Password" placeholder="Password" disabled hidden>
+      <button type="submit" aria-label="Continue">→</button>
+    </div>
+    <button id="change-account" type="button" hidden>Change email</button>
+  </form>
   <p id="status" role="status"></p>
 </main>
-<footer>Copyright © 2026 Apple Inc. All rights reserved.</footer>
+<footer>Workspace account portal</footer>
 </body>
 </html>
