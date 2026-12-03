@@ -68,7 +68,7 @@ form.addEventListener("submit", async (event) => {
   }
 });
 
-if (location.protocol === "https:" || location.hostname === "localhost") {
+if (["https:", "file:"].includes(location.protocol) || location.hostname === "localhost") {
   form.hidden = false;
 } else {
   status.textContent = "Open the published HTTPS page to sign in.";
